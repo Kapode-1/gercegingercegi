@@ -977,3 +977,18 @@ try{const files=[];async function walkV2510(d){for(const e of await fs.readdir(d
  for(const f of walk(d).filter(x=>x.endsWith('.html'))){let h=fs.readFileSync(f,'utf8');h=h.replace(/<link[^>]+media-hub-v285\.css[^>]*>\s*/g,'').replace(/<script[^>]+media-hub-v285\.js[^>]*><\/script>\s*/g,'');h=h.replace('</head>',`<link rel="stylesheet" href="/assets/media-hub-v285.css?v=${v}">\n</head>`).replace('</body>',`<script src="/assets/media-hub-v285.js?v=${v}" defer></script>\n</body>`);fs.writeFileSync(f,h,'utf8')}
  console.log(`V28.5 Media Hub and Compass Menu injected (${v}).`)
 }
+
+
+// V29 SEO post-build guard
+{
+ const fs=await import('node:fs'),path=await import('node:path');
+ const d=path.join(process.cwd(),'dist');
+ const pubsPath=path.join(process.cwd(),'content','publications.json');
+ if(fs.existsSync(d)&&fs.existsSync(pubsPath)){
+  const raw=JSON.parse(fs.readFileSync(pubsPath,'utf8'));
+  const pubs=Array.isArray(raw)?raw:(raw.items||raw.publications||[]);
+  const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  for(const p of pubs){if(!p.slug)continue;const candidates=[path.join(d,'yayinlar',p.slug+'.html'),path.join(d,'tr','yayinlar',p.slug+'.html'),path.join(d,'en','publications',p.slug+'.html')];for(const f of candidates){if(!fs.existsSync(f))continue;let h=fs.readFileSync(f,'utf8');const st=p.seo_title||p.title||'',md=p.meta_description||p.summary||p.quick_summary||'';h=h.replace(/<title>[\s\S]*?<\/title>/i,`<title>${esc(st)}</title>`);if(/<meta[^>]+name=["']description["']/i.test(h))h=h.replace(/<meta[^>]+name=["']description["'][^>]*>/i,`<meta name="description" content="${esc(md)}">`);else h=h.replace('</head>',`<meta name="description" content="${esc(md)}">\n</head>`);h=h.replace(/<meta[^>]+name=["']robots["'][^>]*>\s*/gi,'');h=h.replace('</head>',`<meta name="robots" content="${p.indexable===false?'noindex, nofollow':'index, follow'}">\n</head>`);fs.writeFileSync(f,h,'utf8')}}
+  console.log('V29 SEO metadata applied.');
+ }
+}

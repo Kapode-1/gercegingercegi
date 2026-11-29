@@ -29,6 +29,16 @@ collections:
             add_to_top: true
             fields:
               - {label: "Başlık", name: "title", widget: "string"}
+
+              - {label: "SEO başlığı", name: "seo_title", widget: "string", required: false, hint: "Boşsa normal başlık kullanılır. Önerilen: 50-65 karakter."}
+              - {label: "Meta açıklaması", name: "meta_description", widget: "text", required: false, hint: "Boşsa yayın özeti kullanılır. Önerilen: 140-165 karakter."}
+              - {label: "Google'da dizine açık", name: "indexable", widget: "boolean", default: true, required: false, hint: "Kapatılırsa sayfaya noindex, nofollow eklenir."}
+              - {label: "Ana aktörler - toplu giriş", name: "actors_bulk", widget: "text", required: false, hint: "Her satıra bir aktör yaz. Madde işareti ve noktalı virgül de kabul edilir."}
+              - {label: "Temel kavramlar - toplu giriş", name: "concepts_bulk", widget: "text", required: false, hint: "Her satıra bir kavram yaz."}
+              - {label: "Tematik etiketler - toplu giriş", name: "tags_bulk", widget: "text", required: false, hint: "Her satıra bir etiket yaz."}
+              - {label: "İlgili ülkeler - toplu giriş", name: "related_countries_bulk", widget: "text", required: false, hint: "Her satıra bir ülke yaz."}
+              - {label: "İlgili yayın slugları - toplu giriş", name: "related_publications_bulk", widget: "text", required: false, hint: "Her satıra bir yayın slugı yaz."}
+              - {label: "Kaynaklar - toplu giriş", name: "references_bulk", widget: "text", required: false, hint: "Her satır: Başlık | Kurum | URL | YYYY-AA-GG. Yalnız URL de kabul edilir."}
               - {label: "Görüntü formatı", name: "format", widget: "select", options: ["Otomatik", "Yatay / 16:9", "Dikey / 9:16", "Kare / 1:1"], default: "Otomatik"}
               - {label: "Özel kapak görseli", name: "thumbnail", widget: "image", required: false}
               - {label: "URL kısa adı", name: "slug", widget: "string", hint: "Küçük harf, boşluksuz: ornek-yazi-basligi"}
